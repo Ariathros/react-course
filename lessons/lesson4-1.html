@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Lesson 4-1</title>
+
+    <style>
+      .button-on {
+        background-color: rgb(25,135,84);
+        color: white;
+        margin: 10px 20px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+      }
+
+      .button-off {
+        background-color: rgb(220, 53,69);
+        color: white;
+        margin: 10px 20px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function OnButton(){
+        const [isButtonOn, setIsButtonOn] = React.useState(true);
+        
+        const buttonClass = isButtonOn==true
+              ? "button-on"
+              : "button-off";
+        const currentState = isButtonOn == true
+              ? <button className={buttonClass} onClick={ButtonClick}>ON</button>
+              : <button className={buttonClass} onClick={ButtonClick}>OFF</button>;
+
+        function ButtonClick(){
+          const switchButtonState = isButtonOn == true
+              ? false
+              : true;
+          setIsButtonOn(switchButtonState);
+        }
+
+        return(
+          <>
+            { currentState }
+          </>
+        )
+
+      }
+
+      function App(){
+        return(<OnButton />);
+      }
+      
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+
+      root.render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Lesson 4-5</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function Counter({currentNumber, setCurrentNumber}){
+        const label = currentNumber == 1 ?
+          "Clicked "+currentNumber+" time.":
+          "Clicked "+currentNumber+" times.";
+
+        function ButtonSmash(){
+          console.log("Clicked!");
+          const newNumber = currentNumber+1;
+          setCurrentNumber(newNumber);
+        }
+
+        return(
+          <>
+            <button onClick={ButtonSmash}>
+            {label}
+            </button>
+          </>
+        )
+      }
+
+      function App(){
+        const [currentNumber,setCurrentNumber] = React.useState(0);
+
+        function ResetNumber(){
+          setCurrentNumber(0);
+        }
+
+        return(
+          <>
+            <Counter 
+              currentNumber = {currentNumber}
+              setCurrentNumber = {setCurrentNumber}
+            />
+            <button onClick={ResetNumber}>Reset</button>
+            <button onClick={ResetNumber}>Auto Click</button>
+          </>
+        )
+      }
+      
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+
+      root.render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Lesson 4-2</title>
+    <style>
+
+      body{
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      .button-active {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        margin: 10px 2px;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+      }
+
+      input{
+        padding: 5px;
+        margin: 5px 5px;
+      }
+
+      .button-hide-pass{
+        margin: 10px 2px;
+        padding: 5px;
+        border: none;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function LoginForm(){
+        const [hiddenPass, setHiddenPass] = React.useState(false);
+
+        function hidePass(){
+          const isHidden = hiddenPass == true
+            ? false
+            : true;
+          setHiddenPass(isHidden);
+        }
+
+        const changePassPhrase = hiddenPass == true
+          ? "password"
+          : "text";
+
+        return(
+          <>
+            <p>Hello, welcome to my website!</p>
+            <div>
+              <input placeholder="Email"/>
+            </div>
+            <div>
+              <input 
+                placeholder="Password"
+                type={changePassPhrase}
+              />
+              <button className="button-hide-pass"
+                onClick={hidePass}>Hide</button>
+            </div>
+            <div>
+              <button className="button-active">Log in</button>
+              <button className="button-active">Sign up</button>
+            </div>
+          </>);
+      }
+
+      function App(){
+        return(
+          <LoginForm />
+        )
+      }
+      
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+
+      root.render(<App />);
+    </script>
+  </body>
+</html>
