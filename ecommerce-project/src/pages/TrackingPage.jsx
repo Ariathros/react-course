@@ -1,11 +1,12 @@
 import './TrackingPage.css'
 import { Header } from '../components/Header'
+import { Link } from 'react-router'
 
 export function TrackingPage() {
     return (
         <>
             <title>Tracking</title>
-
+            <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
             <Header />
 
             <div className="tracking-page">
