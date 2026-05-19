@@ -3,7 +3,7 @@ import './CheckoutHeader.css'
 import dayjs from 'dayjs'
 
 import axios from 'axios'
-import { useState, useEffect, use } from 'react'
+import { useState, useEffect } from 'react'
 
 import { formatMoney } from '../../utils/money'
 import { Link } from 'react-router'
