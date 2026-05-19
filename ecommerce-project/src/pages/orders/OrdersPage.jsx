@@ -1,0 +1,42 @@
+import './OrdersPage.css'
+
+import axios from 'axios';
+import { useState, useEffect, Fragment } from 'react';
+
+import { Header } from '../../components/Header'
+import { Link } from 'react-router';
+
+import { OrderContainer } from './OrderContainer';
+
+export function OrdersPage({ cart }) {
+    const [orders, setOrders] = useState([]);
+
+    useEffect(() => {
+        axios.get('/api/orders?expand=products')
+            .then((response) => {
+                setOrders(response.data);
+            })
+    }, [])
+
+    return (
+
+        <>
+            <title>Orders</title>
+            <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
+            <Header cart={cart} />
+
+            <div className="orders-page">
+                <div className="page-title">Your Orders</div>
+
+                <div className="orders-grid">
+                    {orders.map((order) => {
+                        return (
+                            <OrderContainer order={order} />
+                        );
+                    })}
+                </div>
+            </div>
+        </>
+    );
+
+}
